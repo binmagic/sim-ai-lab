@@ -1,0 +1,14 @@
+# 基线实验配置 V1
+name: baseline_v1
+version: "1.0"
+description: "V1 基线实验：默认人群 + 默认经济参数"
+
+population: configs/populations/default.yaml
+economy: configs/economy/source.yaml
+
+simulation:
+  days: 365
+  seed: 42
+  tick_unit: day
+
+overrides: {}

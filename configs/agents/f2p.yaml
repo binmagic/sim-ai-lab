@@ -1,0 +1,22 @@
+# F2P 玩家画像：不付费，资源敏感，长期规划
+type: f2p
+monthly_budget: 0          # 单位：人民币
+resource_sensitivity: 0.9
+quit_threshold: 0.5
+save_tendency: 0.8
+gacha_desire: 0.4
+competitiveness: 0.3
+event_participation: 0.7
+meta_focus: 0.4
+collection_interest: 0.5
+guild_dependency: 0.4
+community_activity: 0.5
+
+emotion_baseline:
+  satisfaction: 0.6
+  frustration: 0.2
+  motivation: 0.7
+  excitement: 0.4
+
+noise:
+  budget_sigma: 0.0

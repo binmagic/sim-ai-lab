@@ -1,0 +1,31 @@
+# Simulation scenario: baseline v1
+# All numeric constants that feed engine formulas must live here (not hardcoded).
+
+duration_days: 90
+seed: 42
+
+population:
+  size: 100
+  archetype: "f2p"
+  daily_exp_base: 150.0
+  exp_variance: 0.1
+  churn_base_rate: 0.005
+  satisfaction_decay: 0.002
+
+economy:
+  daily_gold_source: 1000
+  sink_ratio: 0.75
+  inflation_threshold: 0.2
+
+growth:
+  max_level: 100
+  exp_per_level: 1000.0
+  exp_scale: 1.1
+  power_per_level: 50.0
+
+lifecycle:
+  newcomer_days: 7
+  growth_days: 30
+  stable_days: 90
+  burnout_threshold: 0.3
+  churn_threshold: 0.1

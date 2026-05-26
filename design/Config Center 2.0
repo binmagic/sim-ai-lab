@@ -1,0 +1,528 @@
+# Config Center 2.0
+
+不要做：
+
+```text
+JSON
+ ↓
+Entity
+```
+
+而是：
+
+```text
+JSON
+ ↓
+Table
+ ↓
+Index
+ ↓
+Repository
+ ↓
+Query API
+```
+
+类似：
+
+```text
+游戏配置数据库
+```
+
+---
+
+# 新架构
+
+```text
+Config Center
+
+├── Loader
+│
+├── Schema Registry
+│
+├── Table Store
+│
+├── Index Store
+│
+├── Query Engine
+│
+├── Runtime Cache
+│
+├── Snapshot Manager
+│
+└── Version Manager
+```
+
+---
+
+# 目录结构
+
+```text
+backend/
+
+config_center/
+
+├── loader/
+
+├── registry/
+
+├── tables/
+
+├── repository/
+
+├── query/
+
+├── cache/
+
+├── version/
+
+└── snapshots/
+```
+
+---
+
+# Loader
+
+职责：
+
+读取JSON。
+
+例如：
+
+```python
+BuildingConfig.json
+```
+
+↓
+
+```python
+dict
+```
+
+↓
+
+```python
+ConfigTable
+```
+
+---
+
+# ConfigTable
+
+核心对象。
+
+```python
+class ConfigTable:
+
+    name:str
+
+    rows:dict
+```
+
+例如：
+
+```python
+building_table.rows["15"]
+```
+
+得到：
+
+```python
+{
+    "id":"15",
+    "name":"无人机组装流水线"
+}
+```
+
+
+
+---
+
+# Runtime Store
+
+系统启动：
+
+```python
+config.load_all()
+```
+
+内存：
+
+```python
+store.tables
+```
+
+结构：
+
+```python
+{
+    "BuildingConfig": table,
+
+    "ItemConfig": table,
+
+    "HeroConfig": table
+}
+```
+
+---
+
+# Schema Registry
+
+每张表对应Schema。
+
+例如：
+
+```python
+BuildingSchema
+```
+
+---
+
+# BuildingSchema
+
+```python
+class BuildingSchema:
+
+    required = [
+
+        "id",
+
+        "name",
+
+        "type",
+
+        "group"
+    ]
+```
+
+---
+
+启动时：
+
+自动校验。
+
+例如：
+
+```python
+name不存在
+```
+
+直接报错。
+
+---
+
+# Query Engine
+
+这是模拟器实际使用的接口。
+
+不要：
+
+```python
+table.rows["15"]
+```
+
+而是：
+
+```python
+config.building.get(15)
+```
+
+---
+
+根据ID获取
+
+```python
+building = config.building.get(15)
+```
+
+返回：
+
+```python
+ConfigRow
+```
+
+---
+
+按Group查询
+
+例如：
+
+工业建筑：
+
+```python
+config.building.where(
+    group=2
+)
+```
+
+---
+
+按Type查询
+
+例如：
+
+科研建筑：
+
+```python
+config.building.where(
+    type=3
+)
+```
+
+---
+
+模糊查询
+
+例如：
+
+```python
+config.building.search(
+    product="战船"
+)
+```
+
+---
+
+# Index Engine
+
+启动时自动生成索引。
+
+---
+
+主键索引
+
+```python
+id_index
+```
+
+例如：
+
+```python
+{
+   "15":row
+}
+```
+
+---
+
+Group索引
+
+```python
+{
+   1:[...],
+
+   2:[...],
+
+   3:[...]
+}
+```
+
+---
+
+Type索引
+
+```python
+{
+   1:[...],
+
+   2:[...],
+
+   3:[...]
+}
+```
+
+---
+
+这样：
+
+```python
+where(group=2)
+```
+
+直接O(1)
+
+---
+
+# Repository层
+
+这是给模拟器使用的。
+
+---
+
+BuildingRepository
+
+```python
+class BuildingRepository:
+```
+
+接口：
+
+```python
+get(id)
+
+find_by_group()
+
+find_by_type()
+```
+
+---
+
+使用：
+
+```python
+building_repo.get(15)
+```
+
+---
+
+# 动态字段处理
+
+这是你的表最大的特点。
+
+例如：
+
+```json
+property1
+
+property2
+
+property3
+```
+
+
+
+不要：
+
+```python
+property1
+property2
+property3
+```
+
+建模。
+
+改成：
+
+```python
+row.properties
+```
+
+自动转换：
+
+```python
+[
+   "成品属性+5%",
+   "舰队无人机速度+10%",
+   "索敌范围+15%"
+]
+```
+
+
+
+---
+
+同理：
+
+```json
+need_resource1
+
+need_resource2
+
+need_resource3
+```
+
+转换：
+
+```python
+row.need_resources
+```
+
+---
+
+这样后面新增：
+
+```json
+property7
+property8
+```
+
+不用改代码。
+
+---
+
+# Snapshot Manager
+
+实验运行时：
+
+自动保存。
+
+例如：
+
+```text
+experiment_001
+```
+
+保存：
+
+```text
+BuildingConfig.json
+
+ItemConfig.json
+
+HeroConfig.json
+```
+
+快照。
+
+---
+
+保证：
+
+```python
+半年后复盘
+```
+
+结果一致。
+
+---
+
+# Claude Code 可直接生成的模块
+
+```text
+config_center/
+
+├── models/
+│   ├── config_table.py
+│   ├── config_row.py
+│
+├── loader/
+│   ├── json_loader.py
+│
+├── schemas/
+│   ├── building_schema.py
+│
+├── repository/
+│   ├── building_repository.py
+│
+├── query/
+│   ├── query_engine.py
+│
+├── index/
+│   ├── index_manager.py
+│
+├── snapshot/
+│   ├── snapshot_manager.py
+│
+├── runtime/
+│   ├── config_store.py
+│
+└── manager/
+    ├── config_manager.py
+```
+
+对于你这种策划表格式，我建议把 Config Center 定位成：
+
+> **轻量级内存配置数据库（In-Memory Game Config Database）**
+
+而不是 ORM，也不是 Entity Framework。
+
+模拟器、Agent、经济系统全部通过 Repository 查询配置，而不是直接访问 JSON 文件。这样后续接入几百张策划表（BuildingConfig、ItemConfig、HeroConfig、TaskConfig、DropConfig、BuffConfig……）都能保持统一架构。

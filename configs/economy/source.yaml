@@ -1,0 +1,4 @@
+# 经济系统配置 — 基础资源产出与消耗参数
+daily_gold_source: 1000  # 单位：金币
+sink_ratio: 0.75         # 消耗比例
+inflation_threshold: 0.2 # 通胀告警阈值

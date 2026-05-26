@@ -1,0 +1,22 @@
+# 鲸鱼玩家画像：月均 5000 元，收集与强度双满
+type: whale
+monthly_budget: 5000       # 单位：人民币
+resource_sensitivity: 0.1
+quit_threshold: 0.2
+save_tendency: 0.1
+gacha_desire: 0.95
+competitiveness: 1.0
+event_participation: 1.0
+meta_focus: 0.9
+collection_interest: 1.0
+guild_dependency: 0.6
+community_activity: 0.7
+
+emotion_baseline:
+  satisfaction: 0.8
+  frustration: 0.1
+  motivation: 0.9
+  excitement: 0.8
+
+noise:
+  budget_sigma: 0.2

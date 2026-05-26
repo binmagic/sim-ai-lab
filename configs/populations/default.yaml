@@ -1,0 +1,10 @@
+# 默认人群构成配置
+f2p: 10000
+low_spender: 5000
+mid_spender: 1000
+whale: 300
+hardcore: 500
+collector: 400
+social: 800
+streamer: 20
+guild_leader: 50
